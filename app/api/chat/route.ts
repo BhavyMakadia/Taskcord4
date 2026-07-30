@@ -13,8 +13,6 @@ const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY || '',
 });
 
-export const runtime = 'edge';
-
 // Dataset query tool for the AI
 function queryDataset(filters: any, joinedData: any) {
   const { activities, employees } = joinedData;

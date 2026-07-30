@@ -25,7 +25,7 @@ export function WeeklyTrendChart({ weeklyTrend }: WeeklyTrendProps) {
     
     categories.forEach((hours, category) => {
       const current = categoryTotals.get(category) || 0;
-      categoryTotals.set(category, current + hours);
+      categoryTotals.set(category, current + (hours as number));
     });
   });
 
@@ -43,7 +43,7 @@ export function WeeklyTrendChart({ weeklyTrend }: WeeklyTrendProps) {
       : new Map(Object.entries(week.categories as any));
     
     topCategories.forEach(category => {
-      dataPoint[category] = Math.round((categories.get(category) || 0) * 10) / 10;
+      dataPoint[category] = Math.round(((categories.get(category) as number) || 0) * 10) / 10;
     });
     
     return dataPoint;
